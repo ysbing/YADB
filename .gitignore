@@ -4,3 +4,6 @@
 local.properties
 .DS_Store
 build
+.ruff_cache
+__pycache__
+*.pyc

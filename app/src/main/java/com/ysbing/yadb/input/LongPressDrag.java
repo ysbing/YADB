@@ -5,11 +5,11 @@ import android.view.InputDevice;
 import android.view.MotionEvent;
 
 public class LongPressDrag {
-    public static void run(float x1, float y1, float x2, float y2, long pressDuration, long dragDuration) {
+    public static void run(float x1, float y1, float x2, float y2, long pressDuration, long dragDuration, int displayId) {
         long downTime = SystemClock.uptimeMillis();
         long eventTime = downTime;
 
-        injectMotionEvent(InputDevice.SOURCE_TOUCHSCREEN, MotionEvent.ACTION_DOWN, downTime, eventTime, x1, y1);
+        injectMotionEvent(InputDevice.SOURCE_TOUCHSCREEN, MotionEvent.ACTION_DOWN, downTime, eventTime, x1, y1, displayId);
 
         if (pressDuration > 0) {
             try {
@@ -27,7 +27,7 @@ public class LongPressDrag {
             float alpha = (float) i / steps;
             float currentX = lerp(x1, x2, alpha);
             float currentY = lerp(y1, y2, alpha);
-            injectMotionEvent(InputDevice.SOURCE_TOUCHSCREEN, MotionEvent.ACTION_MOVE, downTime, eventTime, currentX, currentY);
+            injectMotionEvent(InputDevice.SOURCE_TOUCHSCREEN, MotionEvent.ACTION_MOVE, downTime, eventTime, currentX, currentY, displayId);
 
             try {
                 Thread.sleep(dragDuration / steps);
@@ -36,7 +36,7 @@ public class LongPressDrag {
             }
             eventTime = SystemClock.uptimeMillis();
         }
-        injectMotionEvent(InputDevice.SOURCE_TOUCHSCREEN, MotionEvent.ACTION_UP, downTime, eventTime, x2, y2);
+        injectMotionEvent(InputDevice.SOURCE_TOUCHSCREEN, MotionEvent.ACTION_UP, downTime, eventTime, x2, y2, displayId);
     }
 
     private static float lerp(float x1, float x2, float alpha) {
@@ -44,7 +44,7 @@ public class LongPressDrag {
     }
 
 
-    private static void injectMotionEvent(int source, int action, long downTime, long eventTime, float x, float y) {
+    private static void injectMotionEvent(int source, int action, long downTime, long eventTime, float x, float y, int displayId) {
         MotionEvent.PointerProperties[] properties = new MotionEvent.PointerProperties[1];
         properties[0] = new MotionEvent.PointerProperties();
         properties[0].id = 0;
@@ -59,7 +59,7 @@ public class LongPressDrag {
 
         MotionEvent event = MotionEvent.obtain(downTime, eventTime, action, 1, properties, coords, 0,
                 0, 1f, 1f, -1, 0, source, 0);
-        Keyboard.injectEvent(event);
+        Keyboard.injectEvent(event, displayId);
         event.recycle();
     }
 }

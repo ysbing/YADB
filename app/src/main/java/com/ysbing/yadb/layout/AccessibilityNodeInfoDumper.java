@@ -11,6 +11,8 @@ import org.xmlpull.v1.XmlSerializer;
 
 import java.io.IOException;
 import java.io.StringWriter;
+import java.util.Collections;
+import java.util.List;
 import java.util.regex.Pattern;
 
 /**
@@ -36,6 +38,11 @@ public class AccessibilityNodeInfoDumper {
      * @param root The root accessibility node.
      */
     public static String getWindowXMLHierarchy(AccessibilityNodeInfo root, DisplayInfo displayInfo) {
+        return getWindowXMLHierarchy(root == null ? Collections.<AccessibilityNodeInfo>emptyList()
+                : Collections.singletonList(root), displayInfo);
+    }
+
+    public static String getWindowXMLHierarchy(List<AccessibilityNodeInfo> roots, DisplayInfo displayInfo) {
         final long startTime = SystemClock.uptimeMillis();
         StringWriter xmlDump = new StringWriter();
         try {
@@ -45,11 +52,14 @@ public class AccessibilityNodeInfoDumper {
             serializer.startDocument("UTF-8", true);
             serializer.startTag("", "hierarchy");
 
-            if (root != null) {
-                serializer.attribute("", "rotation", Integer.toString(displayInfo.rotation));
-                dumpNodeRec(root, serializer, 0);
-            } else {
+            if (roots == null || roots.isEmpty()) {
                 return "";
+            }
+            serializer.attribute("", "rotation", Integer.toString(displayInfo.rotation));
+            for (AccessibilityNodeInfo root : roots) {
+                if (root != null) {
+                    dumpNodeRec(root, serializer, 0);
+                }
             }
             serializer.endTag("", "hierarchy");
             serializer.endDocument();
