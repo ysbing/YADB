@@ -41,11 +41,18 @@ adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp co
 
 ### 强制截屏
 
-无需考虑应用禁截屏限制，直接获取当前屏幕截图。
+无需考虑应用禁截屏限制，直接获取当前屏幕截图。默认保存到 `/data/local/tmp/yadb_screenshot.jpg`。
 
 ```bash
 adb push yadb /data/local/tmp
+# 默认屏幕 0，保存到默认路径
 adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -screenshot"
+# 指定保存路径
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -screenshot /sdcard/screen.jpg"
+# 指定屏幕（纯数字参数视为 displayId）
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -screenshot 1"
+# 同时指定路径和屏幕
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -screenshot /sdcard/screen.jpg 1"
 ```
 
 ---

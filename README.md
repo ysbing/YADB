@@ -43,11 +43,18 @@ adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp co
 
 ### Forced Screenshot
 
-Captures the current screen content, bypassing any application-level screenshot restrictions.
+Captures the current screen content, bypassing any application-level screenshot restrictions. Saves to `/data/local/tmp/yadb_screenshot.jpg` by default.
 
 ```bash
 adb push yadb /data/local/tmp
+# Default display 0, default path
 adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -screenshot"
+# Custom save path
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -screenshot /sdcard/screen.jpg"
+# Specify display (numeric arg is treated as displayId)
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -screenshot 1"
+# Both path and display
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -screenshot /sdcard/screen.jpg 1"
 ```
 
 ---
