@@ -14,7 +14,7 @@ public class Pinch {
      * @param duration      animation duration (ms)
      */
     public static void run(float centerX, float centerY,
-                           float startDistance, float endDistance, long duration) {
+                           float startDistance, float endDistance, long duration, int displayId) {
 
         long downTime = SystemClock.uptimeMillis();
         long eventTime = downTime;
@@ -31,7 +31,7 @@ public class Pinch {
         injectTwoPointerEvent(MotionEvent.ACTION_DOWN, downTime, eventTime,
                 centerX, finger1StartY,
                 centerX, finger2StartY,
-                1);
+                1, displayId);
 
         // 2. Second finger down (ACTION_POINTER_DOWN)
         eventTime += 10;
@@ -40,7 +40,7 @@ public class Pinch {
         injectTwoPointerEvent(pointerDownAction, downTime, eventTime,
                 centerX, finger1StartY,
                 centerX, finger2StartY,
-                2);
+                2, displayId);
 
         // 3. Both fingers move (ACTION_MOVE)
         int steps = (int) (duration / 10);
@@ -60,7 +60,7 @@ public class Pinch {
             injectTwoPointerEvent(MotionEvent.ACTION_MOVE, downTime, eventTime,
                     centerX, curFinger1Y,
                     centerX, curFinger2Y,
-                    2);
+                    2, displayId);
         }
 
         // 4. Second finger up (ACTION_POINTER_UP)
@@ -70,14 +70,14 @@ public class Pinch {
         injectTwoPointerEvent(pointerUpAction, downTime, eventTime,
                 centerX, finger1EndY,
                 centerX, finger2EndY,
-                2);
+                2, displayId);
 
         // 5. First finger up (ACTION_UP)
         eventTime += 10;
         injectTwoPointerEvent(MotionEvent.ACTION_UP, downTime, eventTime,
                 centerX, finger1EndY,
                 centerX, finger2EndY,
-                1);
+                1, displayId);
     }
 
     private static float lerp(float a, float b, float t) {
@@ -86,7 +86,7 @@ public class Pinch {
 
     private static void injectTwoPointerEvent(int action, long downTime, long eventTime,
                                                float x1, float y1, float x2, float y2,
-                                               int pointerCount) {
+                                               int pointerCount, int displayId) {
 
         MotionEvent.PointerProperties[] properties = new MotionEvent.PointerProperties[2];
         properties[0] = new MotionEvent.PointerProperties();
@@ -113,7 +113,7 @@ public class Pinch {
                 pointerCount, properties, coords,
                 0, 0, 1.0f, 1.0f, 0, 0,
                 InputDevice.SOURCE_TOUCHSCREEN, 0);
-        Keyboard.injectEvent(event);
+        Keyboard.injectEvent(event, displayId);
         event.recycle();
     }
 }
