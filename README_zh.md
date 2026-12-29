@@ -13,6 +13,19 @@
 ```bash
 adb push yadb /data/local/tmp
 adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -keyboard 你好，世界"
+# 指定屏幕（displayId，缺省 0）
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -keyboard 你好，世界 1"
+```
+
+### 清除输入框
+
+全选当前输入框内容并删除。
+
+```bash
+adb push yadb /data/local/tmp
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -keyboardClear"
+# 指定屏幕
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -keyboardClear 1"
 ```
 
 ---
@@ -65,11 +78,14 @@ adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp co
 
 ### 屏幕长按操作
 
-实现自动化测试中需要的长按功能。
+实现自动化测试中需要的长按功能。`duration` 缺省为不等待（瞬时点击）。
 
 ```bash
 adb push yadb /data/local/tmp
+# 长按 2000ms：x y duration
 adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -touch 500 500 2000"
+# 指定屏幕
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -touch 500 500 2000 1"
 ```
 
 ---
@@ -79,8 +95,10 @@ adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp co
 可用于需要先长按选中元素，然后再拖拽到新位置的场景。
 
 ```bash
-# 参数: 起点X 起点Y 终点X 终点Y 长按时长(ms) 拖拽时长(ms)
+# 参数: 起点X 起点Y 终点X 终点Y 长按时长(ms) 拖拽时长(ms) [displayId]
 adb push yadb /data/local/tmp && adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -longPressDrag 500 500 500 1000 2000 1000"
+# 指定屏幕
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -longPressDrag 500 500 500 1000 2000 1000 1"
 ```
 
 ### 无惯性滑动
@@ -88,8 +106,10 @@ adb push yadb /data/local/tmp && adb shell "app_process -Djava.class.path=/data/
 替代原生 `input swipe`，采用减速插值，消除列表滑动的惯性，实现指哪停哪。
 
 ```bash
-# 参数: 起点X 起点Y 终点X 终点Y 耗时(ms)
+# 参数: 起点X 起点Y 终点X 终点Y 耗时(ms) [displayId]
 adb push yadb /data/local/tmp && adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -swipe 100 1000 100 500 1000"
+# 指定屏幕
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -swipe 100 1000 100 500 1000 1"
 ```
 
 ### 双指缩放 (Pinch)
@@ -97,12 +117,24 @@ adb push yadb /data/local/tmp && adb shell "app_process -Djava.class.path=/data/
 模拟双指捏合（缩小）或张开（放大）操作。
 
 ```bash
-# 参数: 中心点X 中心点Y 起始间距(px) 结束间距(px) 耗时(ms)
+# 参数: 中心点X 中心点Y 起始间距(px) 结束间距(px) 耗时(ms) [displayId]
 # 缩小 (Pinch In): 间距由 800px 缩小至 200px
 adb push yadb /data/local/tmp && adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -pinch 540 960 800 200 500"
 
 # 放大 (Pinch Out): 间距由 200px 扩大至 800px
 adb push yadb /data/local/tmp && adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -pinch 540 960 200 800 500"
+
+# 指定屏幕
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -pinch 540 960 800 200 500 1"
+```
+
+### 三指滑动
+
+三指同时沿同一方向滑动，手指沿滑动方向垂直两侧各偏移 120px 排开。
+
+```bash
+# 参数: 起点X 起点Y 终点X 终点Y 耗时(ms) [displayId]
+adb push yadb /data/local/tmp && adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -threeFingerSwipe 1900 1800 1900 500 300"
 ```
 
 ## 许可证

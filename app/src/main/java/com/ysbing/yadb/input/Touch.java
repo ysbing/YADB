@@ -5,7 +5,7 @@ import android.view.InputDevice;
 import android.view.MotionEvent;
 
 public class Touch {
-    public static void run(float x, float y, long pressedTime) throws InterruptedException {
+    public static void run(float x, float y, long pressedTime, int displayId) throws InterruptedException {
         long downTime = SystemClock.uptimeMillis();
         MotionEvent.PointerProperties[] properties = new MotionEvent.PointerProperties[1];
         properties[0] = new MotionEvent.PointerProperties();
@@ -19,7 +19,7 @@ public class Touch {
         MotionEvent clickEvent = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(),
                 MotionEvent.ACTION_DOWN, 1, properties, coords, 0,
                 0, 1f, 1f, -1, 0, InputDevice.SOURCE_TOUCHSCREEN, 0);
-        Keyboard.injectEvent(clickEvent);
+        Keyboard.injectEvent(clickEvent, displayId);
         if (pressedTime >= 0L) {
             Thread.sleep(pressedTime);
         }
@@ -27,6 +27,6 @@ public class Touch {
         MotionEvent clickEvent2 = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(),
                 MotionEvent.ACTION_UP, 1, properties, coords, 0,
                 1, 1f, 1f, -1, 0, InputDevice.SOURCE_TOUCHSCREEN, 0);
-        Keyboard.injectEvent(clickEvent2);
+        Keyboard.injectEvent(clickEvent2, displayId);
     }
 }
