@@ -54,11 +54,18 @@ adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp co
 
 ### Efficient Layout Dump
 
-An alternative to `uiautomator dump`, enabling layout extraction even on pages where uiautomator fails to retrieve UI elements.
+An alternative to `uiautomator dump`, enabling layout extraction even on pages where uiautomator fails to retrieve UI elements. Writes to `/data/local/tmp/yadb_layout_dump.xml` by default.
 
 ```bash
 adb push yadb /data/local/tmp
+# Default display 0, writes to default file
 adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -layout"
+# Write to file
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -layout /sdcard/layout.xml"
+# Specify display
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -layout 1"
+# Both path and display
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -layout /sdcard/layout.xml 1"
 ```
 
 Slider-like nodes (`SeekBar`, `ProgressBar`) also carry their position: `range-min`, `range-max` and `range-current`, plus `state-desc` on Android 11+ where the platform exposes a readable form such as `53%`. Nodes without a range are dumped exactly as before.

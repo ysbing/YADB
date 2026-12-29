@@ -52,11 +52,18 @@ adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp co
 
 ### 高效布局抓取
 
-替代 `uiautomator dump`，可获取某些特殊页面的完整界面布局。
+替代 `uiautomator dump`，可获取某些特殊页面的完整界面布局。默认写入 `/data/local/tmp/yadb_layout_dump.xml`。
 
 ```bash
 adb push yadb /data/local/tmp
+# 默认屏幕 0，写入默认文件
 adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -layout"
+# 写入文件
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -layout /sdcard/layout.xml"
+# 指定屏幕
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -layout 1"
+# 同时指定路径和屏幕
+adb shell "app_process -Djava.class.path=/data/local/tmp/yadb /data/local/tmp com.ysbing.yadb.Main -layout /sdcard/layout.xml 1"
 ```
 
 滑块类节点（`SeekBar`、`ProgressBar`）会额外带上档位：`range-min`、`range-max`、`range-current`，Android 11+ 还会带 `state-desc`（如 `53%`）。没有档位的节点输出与之前完全一致。
